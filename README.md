@@ -75,7 +75,7 @@ Todos los getters devuelven el valor calculado en la última llamada a `h3lis_up
 
 ### Parámetros ajustables
 
-Definidos en `mpu.h`:
+Definidos en [`h3lis.h`](include/h3lis.h):
 
 | Constante             | Valor por defecto | Descripción                                             |
 | --------------------- | ----------------- | ------------------------------------------------------- |
@@ -110,7 +110,7 @@ $$a_{c,\,\text{SI}} = a_c \cdot g \quad [m/s^2], \qquad g = 9{,}80665\,m/s^2$$
 
 El cálculo solo se realiza si $a_{c,\,\text{SI}} \geq 0{,}5\,m/s^2$ (umbral `MPU_A_MIN_MS2`) para evitar ruido en reposo.
 
-El parámetro $r$ se configura en `mpu.h` como `MPU_SENSOR_OFFSET_M` (valor actual: **10 mm**). Debe ajustarse a la distancia real entre el sensor y el eje del robot.
+El parámetro $r$ se configura en [`h3lis.h`](include/h3lis.h) como `MPU_SENSOR_OFFSET_M` (valor actual: **10 mm**). Debe ajustarse a la distancia real entre el sensor y el eje del robot.
 
 ### 4. RPM
 
@@ -150,3 +150,21 @@ while (true) {
     delay(200);
 }
 ```
+
+## 📚 Documentación
+
+- [Hardware](docs/01-hardware.md) — MCU, pinout, conexiones SPI, diagrama de bloques
+- [Arquitectura Software](docs/02-software-architecture.md) — Bucle principal, ISR SysTick, flujo de datos, módulos
+- [Sensores](docs/03-sensors.md) — Driver SPI del H3LIS331DL, mapa de registros, configuración
+- [Cinemática](docs/04-kinematics.md) — Ecuaciones MeltyBrain: $a_c$, $\omega$, RPM, integración de ángulo
+- [Problemas Conocidos](docs/05-known-issues.md) — 7 issues documentados (3 moderados, 4 leves)
+
+## 🔧 Stack Tecnológico
+
+| Componente | Tecnología |
+|-----------|------------|
+| **MCU** | STM32F401CC (ARM Cortex-M4, 84 MHz) |
+| **Framework** | libopencm3 |
+| **Build** | PlatformIO |
+| **Lenguaje** | C11 |
+| **Depuración** | ST-Link (SWD) + USART1 (printf) |

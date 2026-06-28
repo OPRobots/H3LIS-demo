@@ -1,0 +1,72 @@
+site_name: H3LIS331-demo
+site_description: Documentación técnica — Demo del acelerómetro H3LIS331DL (±400g) con STM32F401 y cinemática MeltyBrain
+site_author: robotaleh
+site_url: https://docs.oprobots.org/modules/H3LIS331-demo
+repo_name: OPRobots/H3LIS331-demo
+
+theme:
+  name: material
+  custom_dir: docs/assets/templates
+  language: es
+  font:
+    text: Roboto
+    code: Roboto Mono
+  palette:
+    - scheme: default
+      primary: white
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Modo oscuro
+    - scheme: slate
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Modo claro
+  features:
+    - navigation.instant
+    - navigation.top
+    - toc.follow
+    - search.highlight
+    - content.code.copy
+  logo: assets/imgs/opr_logo.png
+  favicon: assets/imgs/favicon/favicon.ico
+  icon:
+    repo: fontawesome/brands/github
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+        - name: math
+          class: arithmatex
+          format: !!python/name:pymdownx.arithmatex.fence_generic_format
+
+extra_javascript:
+  - assets/js/mermaid-zoom.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js
+  - assets/js/math-render.js
+
+extra_css:
+  - assets/css/custom.css
+  - assets/css/mermaid-zoom.css
+  - https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css
+
+exclude_docs: |
+  README.md
+
+validation:
+  links:
+    not_found: ignore
+
+nav:
+  - Inicio: index.md
+  - Hardware: 01-hardware.md
+  - Arquitectura Software: 02-software-architecture.md
+  - Sensores: 03-sensors.md
+  - Cinemática: 04-kinematics.md
+  - Problemas Conocidos: 05-known-issues.md
